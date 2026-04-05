@@ -1,0 +1,181 @@
+\documentclass{article}
+\usepackage[utf8]{vietnam}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+
+\begin{document}
+
+\section{Mô hình hóa dữ liệu hệ thống}
+
+\subsection{Cấu trúc mạng và các Ma trận đầu vào}
+
+Giả sử mạng có $n$ nút, trong đó có $m$ nút đóng vai trò là Router và POP, còn $(n-m)$ nút còn lại là người dùng (User)[cite: 505]. Tọa độ các nút được đánh số từ $0$ đến $n$[cite: 506].
+
+\begin{itemize}
+    \item \textbf{Ma trận liên kết (Matrix1):} Quản lý thông tin các cạnh trong đồ thị mạng.
+    \begin{equation}
+    \text{Matrix1} = \begin{bmatrix} 
+    (A_0, B_0, C_0, D_0) \\ 
+    (A_1, B_1, C_1, D_1) \\ 
+    \vdots \\ 
+    (A_n, B_n, C_n, D_n) 
+    \end{bmatrix}
+    \end{equation}
+    Trong đó:
+    \begin{itemize}
+        \item $A_i, B_i$: Tọa độ điểm đầu và điểm cuối của cạnh thứ $i$[cite: 507, 508].
+        \item $C_i$: Khoảng cách vật lý giữa hai điểm $A_i, B_i$[cite: 509].
+        \item $D_i$: Số lượng khe sóng (spectrum slots) khả dụng trên cạnh $A_i-B_i$[cite: 510].
+    \end{itemize}
+
+    \item \textbf{Danh sách Tranceiver (List):} Quy định số lượng bộ thu phát tại mỗi nút (giá trị đã chia 2 do đặc thù cạnh có hướng)[cite: 511, 512].
+    \begin{equation}
+    \text{List} = (a_1, a_2, \dots, a_m)
+    \end{equation}
+\documentclass{article}
+\usepackage[utf8]{vietnam}
+\usepackage{amsmath}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{amsfonts}
+
+\begin{document}
+
+\section{Mô hình hóa dữ liệu hệ thống}
+
+\subsection{Cấu trúc mạng và các Ma trận đầu vào}
+
+Giả sử mạng có $n$ nút, trong đó có $m$ nút đóng vai trò là Router và POP, còn $(n-m)$ nút còn lại là người dùng (User). Tọa độ các nút được đánh số từ $0$ đến $n$.
+
+\begin{itemize}
+    \item \textbf{Ma trận liên kết (Matrix1):} Quản lý thông tin các cạnh trong đồ thị mạng.
+    \begin{equation}
+    \text{Matrix1} = \begin{bmatrix} 
+    (A_0, B_0, C_0, D_0) \\ 
+    (A_1, B_1, C_1, D_1) \\ 
+    \vdots \\ 
+    (A_n, B_n, C_n, D_n) 
+    \end{bmatrix}
+    \end{equation}
+    Trong đó:
+    \begin{itemize}
+        \item $A_i, B_i$: Tọa độ điểm đầu và điểm cuối của cạnh thứ $i$.
+        \item $C_i$: Khoảng cách vật lý giữa hai điểm $A_i, B_i$.
+        \item $D_i$: Số lượng khe sóng (spectrum slots) khả dụng trên cạnh $A_i-B_i$.
+    \end{itemize}
+
+    \item \textbf{Danh sách Tranceiver (List):} Quy định số lượng bộ thu phát tại mỗi nút (giá trị đã chia 2 do đặc thù cạnh có hướng).
+    \begin{equation}
+    \text{List} = (a_1, a_2, \dots, a_m)
+    \end{equation}
+
+    \item \textbf{Ma trận yêu cầu người dùng (Matrix2):} Định nghĩa luồng dữ liệu cần xử lý.
+    \begin{equation}
+    \text{Matrix2} = \begin{bmatrix} 
+    (X_0, Y_0, Z_0) \\ 
+    (X_1, Y_1, Z_1) \\ 
+    \vdots \\ 
+    (X_n, Y_n, Z_n) 
+    \end{bmatrix}
+    \end{equation}
+    Trong đó:
+    \begin{itemize}
+        \item $X_i$: Tọa độ của người dùng (User $i$).
+        \item $Y_i$: Tọa độ của POP đích sẽ nhận/gửi dữ liệu cho User $i$.
+        \item $Z_i$: Tốc độ dữ liệu yêu cầu, tính bằng đơn vị Gbps.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Cấu trúc cá thể trong thuật toán di truyền (Individual)}
+
+Mỗi cá thể đại diện cho một bộ giải pháp định tuyến và cấp phát phổ hoàn chỉnh cho toàn bộ hệ thống:
+\begin{equation}
+\text{Individual} = \begin{bmatrix} 
+(R_0, S_0, W_0, \text{Path}_0) \\ 
+(R_1, S_1, W_1, \text{Path}_1) \\ 
+\vdots \\ 
+(R_n, S_n, W_n, \text{Path}_n) 
+\end{bmatrix}
+\end{equation}
+
+Các thành phần của một gen $(R_i, S_i, W_i, \text{Path}_i)$ bao gồm:
+\begin{itemize}
+    \item $R_i$: Chỉ số đường đi được chọn trong danh sách $K$-ngắn nhất ($K\_shortest$) của User $i$.
+    \item $S_i$: Chỉ số khe phổ bắt đầu được cấp phát cho User $i$.
+    \item $W_i$: Tổng số lượng khe phổ cần thiết để đáp ứng băng thông $Z_i$ cho User $i$.
+    \item $\text{Path}_i$: Tập hợp chi tiết các cạnh $(A, B)$ tạo nên đường đi từ User $i$ đến POP.
+\end{itemize}
+
+\section{Thuật toán di truyền và Hàm đánh giá (Fitness)}
+
+\subsection{Tiền xử lý: Tìm tập đường đi ngắn nhất}
+Để phục vụ cho quá trình đột biến và khởi tạo, hệ thống sử dụng một từ điển (Dictionary) lưu trữ $K$ đường đi ngắn nhất cho mỗi cặp người dùng và điểm truy cập:
+\begin{itemize}
+    \item \textbf{Cấu trúc:} \texttt{self.k\_shortest\_paths} = $\{(User_i, POP_i) : [Path_1, Path_2, \dots, Path_k]\}$ 
+    \item \textbf{Định dạng Path:} $Path = [(Node_x, Node_y), (Node_y, Node_z), \dots]$ 
+\end{itemize}
+
+\subsection{Hàm đánh giá độ thích nghi (Fitness Function)}
+Hàm Fitness được thiết kế để tối ưu hóa tổng khoảng cách và băng thông, đồng thời áp dụng các hình phạt nặng (Penalty) nếu vi phạm các ràng buộc mạng:
+
+\begin{equation}
+Fitness = \sum_{i=1}^{n} \left( \alpha \cdot L_i + \frac{\beta}{w_i} \right) + Penalty_{Total}
+\end{equation}
+
+Trong đó:
+\begin{itemize}
+    \item $L_i$: Tổng các giá trị $C_i$ (khoảng cách) trên các cạnh thuộc lộ trình $Path_i$ đã chọn.
+    \item $1/w_i$: Thành phần mô phỏng việc "ép" băng thông hẹp gây trễ hàng đợi.
+    \item $Penalty_{Total} = P_1 + P_2 + P_3$: Tổng các thành phần hình phạt.
+    \begin{itemize}
+        \item $P_1$ (Chồng lấn): Duyệt từng cạnh trong Matrix1. Nếu hai User dùng chung một cạnh mà khoảng cách giữa $S_i$ và $S_j$ không đủ dải bảo vệ $G_{min}$, phạt nặng ($10^6$).
+        \item $P_2$ (Vượt ngưỡng): Nếu $S_i + w_i > D_i$ (số khe trên cạnh), phạt nặng.
+        \item $P_3$ (Transceiver): Đếm số luồng đi qua các nút Router/POP, nếu vượt quá số lượng trong danh sách $List (a_1 \dots a_m)$, phạt nặng.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Các toán tử di truyền}
+
+\begin{algorithm}
+\caption{Toán tử Lựa chọn (Tournament Selection)}
+\begin{algorithmic}[1]
+\State \textbf{Input:} Quần thể hiện tại kích thước $pop\_size = n$.
+\State \textbf{Output:} Quần thể được chọn để lai ghép kích thước $2n$.
+\For{$i = 1$ \textbf{to} $n$}
+    \State Chọn ngẫu nhiên một nhóm cá thể từ quần thể.
+    \State Giữ lại cá thể có $Fitness$ tốt nhất vào tập bố mẹ.
+\EndFor
+\State \Comment{Ta thực hiện $n$ vòng lặp dẫn đến kích thước quần thể trước khi lai ghép là $2n$.}
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}
+\caption{Toán tử Lai ghép (Crossover)}
+\begin{algorithmic}[1]
+\State \textbf{Cơ chế:} Do mỗi cá thể là một bộ giải pháp cho $n$ User, cá thể sẽ có $n$ gen.
+\For{$i = 1$ \textbf{to} $n$ (số lượng User)}
+    \If{$random() < 0.5$ }
+        \State $Gen_{con, i} \gets Gen_{bố, i}$ [cite: 543]
+    \Else
+        \State $Gen_{con, i} \gets Gen_{mẹ, i}$ 
+    \EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}
+\caption{Toán tử Đột biến (Mutation)}
+\begin{algorithmic}[1]
+\State $r = random()$ 
+\If{$r \le 0.02$ }
+    \State Chọn 1 User bất kỳ trong cá thể và đổi chỉ số khe phổ bắt đầu $S_i$.
+\Else \If{$r \le 0.04$ }
+    \State Đổi cả đường đi $R_i$ và chỉ số khe phổ bắt đầu $S_i$ của User đó.
+\Else \ 
+    \State Không xảy ra đột biến.
+\EndIf
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+\end{document}
