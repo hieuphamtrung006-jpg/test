@@ -1,40 +1,6 @@
 \documentclass{article}
 \usepackage[utf8]{vietnam}
 \usepackage{amsmath}
-\usepackage{amsfonts}
-
-\begin{document}
-
-\section{Mô hình hóa dữ liệu hệ thống}
-
-\subsection{Cấu trúc mạng và các Ma trận đầu vào}
-
-Giả sử mạng có $n$ nút, trong đó có $m$ nút đóng vai trò là Router và POP, còn $(n-m)$ nút còn lại là người dùng (User)[cite: 505]. Tọa độ các nút được đánh số từ $0$ đến $n$[cite: 506].
-
-\begin{itemize}
-    \item \textbf{Ma trận liên kết (Matrix1):} Quản lý thông tin các cạnh trong đồ thị mạng.
-    \begin{equation}
-    \text{Matrix1} = \begin{bmatrix} 
-    (A_0, B_0, C_0, D_0) \\ 
-    (A_1, B_1, C_1, D_1) \\ 
-    \vdots \\ 
-    (A_n, B_n, C_n, D_n) 
-    \end{bmatrix}
-    \end{equation}
-    Trong đó:
-    \begin{itemize}
-        \item $A_i, B_i$: Tọa độ điểm đầu và điểm cuối của cạnh thứ $i$[cite: 507, 508].
-        \item $C_i$: Khoảng cách vật lý giữa hai điểm $A_i, B_i$[cite: 509].
-        \item $D_i$: Số lượng khe sóng (spectrum slots) khả dụng trên cạnh $A_i-B_i$[cite: 510].
-    \end{itemize}
-
-    \item \textbf{Danh sách Tranceiver (List):} Quy định số lượng bộ thu phát tại mỗi nút (giá trị đã chia 2 do đặc thù cạnh có hướng)[cite: 511, 512].
-    \begin{equation}
-    \text{List} = (a_1, a_2, \dots, a_m)
-    \end{equation}
-\documentclass{article}
-\usepackage[utf8]{vietnam}
-\usepackage{amsmath}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \usepackage{amsfonts}
@@ -179,3 +145,7 @@ Trong đó:
 \end{algorithm}
 
 \end{document}
+
+
+
+
